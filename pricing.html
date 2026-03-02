@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | Mafhoom ul Quran</title>
+
+    <!-- AOS CSS for Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        green: {
+                            900: '#062c30', /* Deeper islamic green */
+                            800: '#0F3D3E',
+                            700: '#155d5e',
+                            500: '#22C55E',
+                        },
+                        gold: {
+                            500: '#D4AF37',
+                            400: '#e5c453',
+                            600: '#B49020',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .page-header-bg {
+            background-image: linear-gradient(rgba(6, 44, 48, 0.95), rgba(15, 61, 62, 0.9)), url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .page-header-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M54.627 0l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83zm-1.66 3.32l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83zm-1.66 3.32l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83zm-1.66 3.32l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83z" fill="%23d4af37" fill-opacity="0.05" fill-rule="evenodd"/%3E%3C/svg%3E');
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #D4AF37, #FBBF24, #B49020);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(6, 44, 48, 0.15);
+        }
+
+        .popular-card {
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.2);
+        }
+
+        .popular-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px -15px rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-[#f8fafc] antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-green-900/95 backdrop-blur-md text-white fixed w-full z-50 shadow-lg border-b border-gold-500/20 transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center gap-3 group">
+                        <div
+                            class="relative w-10 h-10 flex items-center justify-center bg-gold-500/20 rounded-full border border-gold-500/50 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-quran text-xl text-gold-500"></i>
+                        </div>
+                        <span
+                            class="font-serif font-bold text-2xl tracking-wide text-white group-hover:text-gold-400 transition-colors">Mafhoom
+                            ul Quran</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="hover:text-gold-400 font-medium transition-colors relative group">Home
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold-400 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="courses.html"
+                        class="hover:text-gold-400 font-medium transition-colors relative group">Courses
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold-400 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="pricing.html"
+                        class="text-gold-400 font-semibold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-gold-400">Pricing</a>
+                    <a href="contact.html"
+                        class="hover:text-gold-400 font-medium transition-colors relative group">Contact Us
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold-400 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="contact.html"
+                        class="bg-gradient-to-r from-gold-500 to-gold-400 text-green-900 px-7 py-2.5 rounded-full font-bold hover:shadow-[0_0_15px_rgba(212,175,55,0.6)] transition-all transform hover:-translate-y-0.5 border border-gold-400">Enroll
+                        Now</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="text-gold-500 hover:text-white focus:outline-none p-2 bg-green-800 rounded-lg border border-gold-500/30">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-green-900/95 backdrop-blur-md border-t border-green-800 absolute w-full shadow-2xl">
+            <div class="px-4 pt-4 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-4 py-3 text-white hover:bg-green-800 hover:text-gold-400 rounded-xl transition-colors">Home</a>
+                <a href="courses.html"
+                    class="block px-4 py-3 text-white hover:bg-green-800 hover:text-gold-400 rounded-xl transition-colors">Courses</a>
+                <a href="pricing.html"
+                    class="block px-4 py-3 text-gold-400 font-medium bg-green-800 rounded-xl border border-gold-500/20">Pricing</a>
+                <a href="contact.html"
+                    class="block px-4 py-3 text-white hover:bg-green-800 hover:text-gold-400 rounded-xl transition-colors">Contact
+                    Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header-bg pt-36 pb-24 text-center relative z-10">
+        <div class="max-w-7xl mx-auto px-4 relative z-20" data-aos="fade-up">
+            <span
+                class="inline-block py-1.5 px-4 rounded-full bg-gold-500/20 backdrop-blur-sm border border-gold-500/30 text-gold-400 text-sm font-semibold tracking-widest uppercase mb-4">Investment
+                in Deen</span>
+            <h1 class="text-5xl md:text-6xl font-serif font-bold text-white mb-6 drop-shadow-lg">Simple, <span
+                    class="gold-gradient-text">Transparent Pricing</span></h1>
+            <p class="text-gray-300 max-w-2xl mx-auto text-xl font-light leading-relaxed">Affordable plans tailored for
+                families and individuals worldwide. No hidden fees.</p>
+        </div>
+
+        <!-- Bottom Curve shape -->
+        <div
+            class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] transform translate-y-px z-10 pointer-events-none">
+            <svg class="block w-full h-8 sm:h-12 md:h-20" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,113.4,200,98.66,242.09,89.56,281.82,74.5,321.39,56.44Z"
+                    fill="#f8fafc"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Pricing Section -->
+    <section class="py-16 bg-[#f8fafc] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+                <!-- Basic Plan -->
+                <div class="pricing-card bg-white rounded-3xl p-8 border border-gray-100 flex flex-col relative overflow-hidden"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-full blur-3xl opacity-60 -mr-10 -mt-10 pointer-events-none">
+                    </div>
+
+                    <h3 class="text-2xl font-serif font-bold text-green-900 mb-2 relative z-10">Basic</h3>
+                    <p class="text-gray-500 mb-6 font-light text-sm relative z-10">Perfect for beginners stepping into
+                        Quran learning.</p>
+
+                    <div class="mb-8 relative z-10">
+                        <span class="text-5xl font-bold text-gray-900">$35</span>
+                        <span class="text-gray-500 font-medium">/month</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 flex-grow relative z-10">
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>2 Classes / Week</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>30 Mins per Class</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>1-on-1 Sessions</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>Basic Recitation Rules</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html"
+                        class="block w-full py-3.5 px-4 bg-green-50 text-green-900 text-center font-bold rounded-xl border border-green-200 hover:bg-green-900 hover:text-white transition-colors relative z-10 group">
+                        Choose Basic <i
+                            class="fas fa-arrow-right ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i>
+                    </a>
+                </div>
+
+                <!-- Standard Plan (Highlighted) -->
+                <div class="pricing-card popular-card bg-green-900 rounded-3xl transform md:-translate-y-4 p-8 border border-gold-500/50 flex flex-col relative overflow-hidden"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <!-- Glow Effects -->
+                    <div
+                        class="absolute top-0 right-0 w-48 h-48 bg-gold-500/20 rounded-full blur-3xl pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 w-48 h-48 bg-green-500/20 rounded-full blur-3xl pointer-events-none">
+                    </div>
+
+                    <div
+                        class="absolute top-0 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-gold-500 to-gold-400 text-green-900 font-bold px-6 py-1.5 rounded-b-xl text-xs tracking-wider uppercase shadow-lg z-20">
+                        <i class="fas fa-star mr-1"></i> Most Popular
+                    </div>
+
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2 mt-4 relative z-10">Standard</h3>
+                    <p class="text-gold-200 mb-6 font-light text-sm relative z-10">Ideal for consistent progress and
+                        Hifz.</p>
+
+                    <div class="mb-8 relative z-10">
+                        <span class="text-5xl font-bold text-white">$55</span>
+                        <span class="text-gold-200/80 font-medium">/month</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 flex-grow relative z-10">
+                        <li class="flex items-center gap-3 text-gray-200">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>3 Classes / Week</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>30 Mins per Class</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>Advanced Tajweed</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>Monthly Report</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-200">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>Flexible Rescheduling</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html"
+                        class="block w-full py-3.5 px-4 bg-gradient-to-r from-gold-500 to-gold-400 text-green-900 text-center font-bold rounded-xl hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all relative z-10 group border border-gold-400">
+                        Choose Standard <i
+                            class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="pricing-card bg-white rounded-3xl p-8 border border-gray-100 flex flex-col relative overflow-hidden"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-gold-50 rounded-full blur-3xl opacity-60 -mr-10 -mt-10 pointer-events-none">
+                    </div>
+
+                    <h3 class="text-2xl font-serif font-bold text-green-900 mb-2 relative z-10">Premium</h3>
+                    <p class="text-gray-500 mb-6 font-light text-sm relative z-10">Intensive learning for fast-track
+                        memorization.</p>
+
+                    <div class="mb-8 relative z-10">
+                        <span class="text-5xl font-bold text-gray-900">$85</span>
+                        <span class="text-gray-500 font-medium">/month</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 flex-grow relative z-10">
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>5 Classes / Week</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>30 Mins per Class</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span>Family Deal Valid</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <div
+                                class="w-6 h-6 rounded-full bg-gold-100 flex items-center justify-center text-gold-600 flex-shrink-0">
+                                <i class="fas fa-check text-[10px]"></i></div>
+                            <span class="font-medium text-green-900">Senior Scholars Support</span>
+                        </li>
+                    </ul>
+                    <a href="contact.html"
+                        class="block w-full py-3.5 px-4 bg-green-50 text-green-900 text-center font-bold rounded-xl border border-green-200 hover:bg-green-900 hover:text-white transition-colors relative z-10 group">
+                        Choose Premium <i
+                            class="fas fa-arrow-right ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="mt-20 bg-white p-10 rounded-3xl shadow-lg border border-gray-100 text-center max-w-4xl mx-auto relative overflow-hidden"
+                data-aos="zoom-in">
+                <!-- Decorative pattern -->
+                <div class="absolute inset-0 opacity-[0.03]"
+                    style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M54.627 0l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83zm-1.66 3.32l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83zm-1.66 3.32l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83zm-1.66 3.32l.83.83-1.66 1.66-.83-.83.83-.83-.83-.83 1.66-1.66.83.83z\' fill=\'%23062c30\' fill-opacity=\'1\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');">
+                </div>
+
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="text-left md:w-2/3">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-100 text-gold-700 text-xs font-bold uppercase mb-3">
+                            <i class="fas fa-users"></i> Special Offer
+                        </div>
+                        <h4 class="text-3xl font-serif font-bold text-green-900 mb-3">Family Discount Available!</h4>
+                        <p class="text-gray-600 text-lg leading-relaxed">We offer generous discounts for siblings and
+                            multiple family members enrolling together. Let's make learning affordable for your whole
+                            home.</p>
+                    </div>
+                    <div class="md:w-1/3 w-full">
+                        <a href="contact.html"
+                            class="block w-full px-8 py-4 bg-green-900 text-white font-bold rounded-xl hover:bg-green-800 hover:shadow-lg transition-all border border-green-800">
+                            Claim Discount
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#041a1c] text-white pt-16 pb-8 border-t-[8px] border-gold-500 relative mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400">
+            <div
+                class="w-16 h-16 bg-gold-500/20 rounded-full flex items-center justify-center border border-gold-500/50 mx-auto mb-6">
+                <i class="fas fa-quran text-3xl text-gold-500"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-white mb-2">Mafhoom ul Quran</h3>
+            <p class="mb-8 font-light max-w-md mx-auto">Illuminating hearts with the divine wisdom of the Holy Quran.
+            </p>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2024 Mafhoom ul Quran. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-gold-400 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-gold-400 transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 50,
+        });
+
+        // Mobile Menu Script
+        document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+            var menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('animate-[fade-in_0.3s_ease-out]');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('py-0');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-0');
+            }
+        });
+    </script>
+</body>
+
+</html>
